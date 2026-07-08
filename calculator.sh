@@ -2,4 +2,6 @@ x=a+b #first entered
 
 x=a+b+c #change after git add
 
-y=a-b  #after first commit making this change
+y=a-b  #after first commit making this change-second commit
+
+z=a/d #third commit div
