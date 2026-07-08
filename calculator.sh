@@ -1,4 +1,4 @@
-x=a+b #first entered
+x=100 #first entered
 #test change in main to demonstrate conflict
 x=a+b+c #change after git add
 
