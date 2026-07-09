@@ -1,0 +1,22 @@
+name: Calculator Automation Line
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  run-smoke-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Fetch Code
+      uses: actions/checkout@v4
+
+    - name: Grant Execute Permissions
+      run: chmod +x calculator.sh
+
+    - name: Run Test Simulation
+      run: |
+        echo "Starting automated validation..."
+        ./calculator.sh
+        echo "Validation successful!"
