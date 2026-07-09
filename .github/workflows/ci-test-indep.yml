@@ -1,0 +1,24 @@
+name: Parallel Calculation Experiment
+
+# 1. TRIGGER: This line runs on every push to master
+on:
+  push:
+    branches: [ master ]
+
+# 2. THE INFRASTRUCTURE WORKLOAD
+jobs:
+  run-experimental-math:
+    runs-on: ubuntu-latest  # Allocates a completely independent VM
+
+    steps:
+    - name: Fetch Code
+      uses: actions/checkout@v4
+
+    - name: Grant Execute Permissions
+      run: chmod +x auto_calc.sh
+
+    - name: Run Test Simulation
+      run: |
+        echo "Starting automated validation..."
+        ./auto_calc.sh 10 5
+        echo "Validation successful!"
