@@ -1,14 +1,16 @@
 name: Parallel Calculation Experiment
 
-# 1. TRIGGER: This line runs on every push to master
+# 1. TRIGGER: This line now ONLY runs if auto_calc.sh changes
 on:
   push:
     branches: [ master ]
+    paths:
+      - 'auto_calc.sh'  # 👈 This isolates the workflow to this single file!
 
 # 2. THE INFRASTRUCTURE WORKLOAD
 jobs:
   run-experimental-math:
-    runs-on: ubuntu-latest  # Allocates a completely independent VM
+    runs-on: ubuntu-latest
 
     steps:
     - name: Fetch Code
@@ -22,3 +24,19 @@ jobs:
         echo "Starting automated validation..."
         ./auto_calc.sh 10 5
         echo "Validation successful!"
+
+  simulate-delivery:
+    runs-on: ubuntu-latest
+    needs: run-experimental-math
+    
+    steps:
+    - name: Fetch Code
+      uses: actions/checkout@v4
+
+    - name: Mock Deploy to Local Directory
+      run: |
+        echo "CI stage passed cleanly. Starting CD stage..."
+        mkdir -p /tmp/mock_production
+        cp auto_calc.sh /tmp/mock_production/
+        echo "Code successfully deployed to /tmp/mock_production/"
+
