@@ -10,7 +10,9 @@ echo "Testing Input 2: $y"
 
 sum=$((x + y))
 sub=$((x - y))
+mul=$((x * y))
 
 echo "Automated Sum Result: $sum"
 echo "Automated Sub Result: $sub"
+echo "Automated Mul Result: $mul"
 echo "----------------------------"
